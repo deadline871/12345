@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8">
+  <title>Gợi ý sản phẩm</title>
+  <style>
+    body { font-family: Arial, sans-serif; padding: 20px; }
+    #product-list { display: flex; flex-wrap: wrap; gap: 15px; }
+    .card { border: 1px solid #ccc; padding: 10px; width: 200px; text-align: center; border-radius: 8px; }
+    .card img { width: 100%; height: auto; border-radius: 6px; }
+    button { margin-top: 20px; padding: 10px 15px; cursor: pointer; }
+  </style>
+</head>
+<body>
+  <h2>Gợi ý sản phẩm</h2>
+  <div id="product-list"></div>
+  <button onclick="loadProducts()">🔄 Xem gợi ý khác</button>
+
+  <script>
+    // Thay bằng link JSON thật từ gsx2json
+    const API_URL = "http://example.com/api?id=1qlyTYG4JPAJcFvCRu9o7tXPR76iQiw6AFSUqNTFJdQs&sheet=Trang tính1";
+
+    function getRandomItems(arr, n) {
+      const shuffled = arr.sort(() => 0.5 - Math.random());
+      return shuffled.slice(0, n);
+    }
+
+    function loadProducts() {
+      fetch(API_URL)
+        .then(res => res.json())
+        .then(data => {
+          const products = data.rows; // gsx2json trả về {rows: [...]}
+          const count = Math.floor(Math.random() * 2) + 3; // Random 3 hoặc 4
+          const selected = getRandomItems(products, count);
+
+          const container = document.getElementById("product-list");
+          container.innerHTML = "";
+
+          selected.forEach(p => {
+            container.innerHTML += `
+              <div class="card">
+                <img src="${p['Link ảnh']}" alt="${p['Tên sản phẩm']}">
+                <h4>${p['Tên sản phẩm']}</h4>
+                <a href="${p['Link chi tiết']}" target="_blank">Xem chi tiết</a>
+              </div>
+            `;
+          });
+        });
+    }
+
+    // Tải lần đầu
+    loadProducts();
+  </script>
+</body>
+</html>
